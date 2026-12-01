@@ -24,6 +24,7 @@ O Compose usa a imagem `quay.io/keycloak/keycloak:26.8.2` em modo de desenvolvim
 
 1. No console, confira o realm `access-lab`, o cliente confidencial `access-web` e o usuário de demonstração `access-admin` importados na primeira inicialização.
 2. Confira o documento de descoberta em `http://localhost:8180/realms/access-lab/.well-known/openid-configuration`. O campo `issuer` deve ser `http://localhost:8180/realms/access-lab`.
+3. Inicie a web pelo `compose.oidc.yaml` do `access-infra` e entre como `access-admin` usando a senha `ACCESS_LAB_USER_PASSWORD`. A volta para `http://localhost:8000/?oidc_callback=1` e uma sessão autenticada confirmam o cliente e o fluxo Authorization Code com PKCE S256.
 
 No modo sem integração, a web PHP continua usando sua senha e sessão, e o gateway continua autenticando o token administrativo e as chaves dos dispositivos. No modo OIDC, web e gateway usam o realm `access-lab`, enquanto as chaves dos dispositivos continuam no gateway.
 
